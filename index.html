@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MAYA Tech Labs</title>
+<link rel="canonical" href="https://mayatechlabs.com/"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--void:#000;--cloud:#f7f8fa;--cyan:#10d7e5;--maya:#50d97a;--lime:#c9f622;--orange:#ff8a12;--fg:#f3f5f7;--muted:#9aa4ae;--panel:#0c1014;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--void);color:var(--fg);font-family:Inter,system-ui,sans-serif}
+a{color:inherit}button{font-family:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:rgba(0,0,0,.9);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.08em}
+.brand small{display:block;font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button,.cta{border:0;background:transparent;color:var(--fg);padding:8px 12px;border-radius:999px;font-weight:600}
+nav button.active,.cta:hover{background:rgba(255,255,255,.08)}
+.cta.cloud{background:var(--cloud);color:#1c2228}
+.cta.orange{background:var(--orange);color:#000}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+.page{display:none}.page.on{display:block}
+h1{font-size:clamp(2rem,5vw,3.8rem);letter-spacing:-.04em;line-height:1.05;margin:12px 0}
+h2{font-size:clamp(1.5rem,3vw,2.4rem);letter-spacing:-.03em}
+.lead{color:var(--muted);max-width:40rem;line-height:1.65}
+.bar{height:4px;width:160px;border-radius:99px;background:linear-gradient(90deg,#10d7e5,#50d97a,#c9f622,#ff8a12);margin:18px 0}
+.grid{display:grid;gap:12px;margin-top:22px}
+@media(min-width:720px){.grid.two{grid-template-columns:1fr 1fr}.grid.five{grid-template-columns:repeat(5,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.note{color:#6b7580;font-size:13px}
+.demo{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:22px;background:var(--panel)}
+.slide{padding:24px;min-height:220px}
+.ask{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.ask input{flex:1;background:transparent;border:0;color:var(--fg);outline:none}
+form.enquiry{display:grid;gap:10px}
+form.enquiry input,form.enquiry textarea,form.enquiry select{background:#000;border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:10px;font:inherit}
+.ok{display:none}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://mayatechlabs.com/">MAYA<small>TECH LABS</small></a>
+  <nav>
+    <button data-go="home">Home</button>
+    <button data-go="demo">Meet Maya</button>
+    <button data-go="capabilities">Capabilities</button>
+    <button data-go="industries">Industries</button>
+    <button data-go="how">How it works</button>
+    <button data-go="about">About</button>
+  </nav>
+  <button class="cta cloud" data-go="book">Book a live demo</button>
+</header>
+<main class="wrap">
+<section class="page on" id="page-home">
+  <p style="color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:.16em">AI PRESENTERS</p>
+  <h1>Your brand. Presented, answered and advanced by Maya.</h1>
+  <div class="bar"></div>
+  <p class="lead">Turn an existing deck and approved knowledge into a live AI presenter that explains, answers questions and moves every viewer to the next step.</p>
+  <p><button class="cta cloud" data-go="demo">Meet Maya</button> <button class="cta" data-go="book" style="border:1px solid var(--line)">Book a live demo</button></p>
+  <div class="grid five">
+    <article class="card"><b>Present</b><p class="lead">Guide the story on the deck you already use.</p></article>
+    <article class="card"><b>Answer</b><p class="lead">Grounded Q&A from approved knowledge.</p></article>
+    <article class="card"><b>Navigate</b><p class="lead">Voice-controlled movement through the experience.</p></article>
+    <article class="card"><b>Remember</b><p class="lead">Transcript, intent and CRM context.</p></article>
+    <article class="card"><b>Convert</b><p class="lead">Booking, handoff and follow-up.</p></article>
+  </div>
+</section>
+<section class="page" id="page-demo">
+  <h2>Turn every deck into a live conversation.</h2>
+  <p class="lead">Press play, then ask Maya a question. Try “How does Maya preserve the deck?”</p>
+  <div class="demo">
+    <div class="slide">
+      <p style="color:var(--cyan);font-size:12px;letter-spacing:.16em" id="kicker"></p>
+      <h2 id="title"></h2>
+      <p class="lead" id="body"></p>
+    </div>
+    <div style="padding:12px 16px;display:flex;gap:8px;border-top:1px solid var(--line)">
+      <button class="cta" id="prev">Prev</button>
+      <button class="cta cloud" id="play">Play</button>
+      <button class="cta" id="next">Next</button>
+    </div>
+    <p class="lead" style="padding:0 16px" id="maya"></p>
+    <form class="ask" id="ask"><input id="q" placeholder="Ask Maya about the project…"/><button class="cta orange" type="submit">Send</button></form>
+  </div>
+</section>
+<section class="page" id="page-capabilities">
+  <h2>One intelligence. Many stages.</h2>
+  <div class="grid two">
+    <article class="card"><b>Maya Presenter</b><p class="lead">Deck-preserving microsites, narration, grounded Q&A and lead capture.</p></article>
+    <article class="card"><b>Maya Live</b><p class="lead">Optional real-time conversational avatar.</p></article>
+    <article class="card"><b>Maya Navigator</b><p class="lead">Voice-controlled movement across a site or app.</p></article>
+    <article class="card"><b>Maya Flow</b><p class="lead">Transcripts, CRM handoff, booking and reminders.</p></article>
+  </div>
+  <p class="note">Live product detail: <a href="https://csmediaandproduction.in/ai-presenter#capabilities" target="_blank" rel="noopener">AI Presenter capabilities</a></p>
+</section>
+<section class="page" id="page-industries">
+  <h2>Concrete outcomes, not a generic list.</h2>
+  <div class="grid two">
+    <article class="card"><b>Real estate</b><p class="lead">Project walkthroughs and site-visit booking.</p></article>
+    <article class="card"><b>Professional services</b><p class="lead">Explain the offer and book the right consultation.</p></article>
+    <article class="card"><b>Healthcare</b><p class="lead">Approved information, with a human for sensitive questions.</p></article>
+    <article class="card"><b>Education</b><p class="lead">Programme presenters and counselling booking.</p></article>
+  </div>
+  <p class="note"><a href="https://csmediaandproduction.in/ai-presenter#industries" target="_blank" rel="noopener">Live industries</a> · <a href="https://csmediaandproduction.in/work.html" target="_blank" rel="noopener">Selected work</a></p>
+</section>
+<section class="page" id="page-how">
+  <h2>From your material to a live Maya experience.</h2>
+  <div class="grid">
+    <article class="card"><b>01 Share the deck and knowledge.</b></article>
+    <article class="card"><b>02 Preserve the design.</b></article>
+    <article class="card"><b>03 Train Maya on approved information.</b></article>
+    <article class="card"><b>04 Launch the branded experience.</b></article>
+    <article class="card"><b>05 Follow up from viewer intent.</b></article>
+  </div>
+</section>
+<section class="page" id="page-about">
+  <h2>Most Advanced. Yet Acceptable.</h2>
+  <p class="lead">MAYA Tech Labs builds intelligent presenters and customer journeys that feel advanced without feeling alien. Maya is the product, not a mascot.</p>
+</section>
+<section class="page" id="page-book">
+  <h2>Book a live demo</h2>
+  <p class="lead">Leave your details. We follow up. Or continue on the <a href="https://csmediaandproduction.in/ai-presenter#contact" target="_blank" rel="noopener">live contact page</a>.</p>
+  <form class="enquiry card" id="lead" style="margin-top:16px">
+    <input name="n" placeholder="Full name" required/>
+    <input name="e" type="email" placeholder="Work email" required/>
+    <input name="c" placeholder="Company" required/>
+    <textarea name="notes" rows="4" placeholder="What should Maya present?"></textarea>
+    <label><input type="checkbox" required checked/> I consent to be contacted about this enquiry.</label>
+    <button class="cta orange" type="submit">Send enquiry</button>
+  </form>
+  <div class="ok card" id="ok"><h2>We have it. Thank you.</h2></div>
+</section>
+</main>
+<footer class="wrap note">MAYA Tech Labs · Logo goes to <a href="https://mayatechlabs.com/">mayatechlabs.com</a> · Detail lives on the live studio site when you choose it.</footer>
+<script>
+const slides=[{k:'01 / Welcome',t:'Your brand. Presented by Maya.',b:'Maya takes the deck you already use and turns it into a conversation.'},{k:'02 / Preserve',t:'The deck stays the deck.',b:'Maya does not restyle your slides. Your approved design stays on screen.'},{k:'03 / Answer',t:'Ask Maya about the project.',b:'Answers come from approved knowledge. If she does not know, she says so.'}];
+let i=0;
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='page-'+id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===id));location.hash=id;window.scrollTo({top:0})}
+document.querySelectorAll('[data-go]').forEach(el=>el.onclick=e=>{e.preventDefault();go(el.dataset.go)});
+if(location.hash) go(location.hash.slice(1));
+function draw(){const s=slides[i];kicker.textContent=s.k;title.textContent=s.t;body.textContent=s.b;maya.textContent=s.b}
+prev.onclick=()=>{i=(i+slides.length-1)%slides.length;draw()};
+next.onclick=()=>{i=(i+1)%slides.length;draw()};
+play.onclick=()=>{maya.textContent=slides[i].b};
+ask.onsubmit=e=>{e.preventDefault();const q=q.value.toLowerCase();maya.textContent=q.includes('preserve')||q.includes('deck')?'Maya preserves your deck. She does not rebuild the slides.':'I do not have that in this sample brief. Try asking how Maya preserves the deck.';q.value=''};
+lead.onsubmit=e=>{e.preventDefault();lead.style.display='none';ok.style.display='block'};
+draw();
+</script>
+</body></html>
